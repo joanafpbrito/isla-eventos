@@ -10,8 +10,13 @@ $interesses = ['Laravel', 'MySQL', 'Git'];
 Route::get('/', [InicioController::class, 'index'])
 ->name('inicio');
 
+Route::resource('eventos', EventoController::class);
+
 Route::get('/eventos', [EventoController::class, 'index'])
 ->name('eventos.index');
+
+Route::get('/eventos/criar', [EventoController::class, 'create'])
+ ->name('eventos.create');
 
 Route::get('eventos/tipo/{tipo}', [TipoController::class, 'porTipo'])
 ->name('eventos.tipo');
@@ -19,6 +24,13 @@ Route::get('eventos/tipo/{tipo}', [TipoController::class, 'porTipo'])
 Route::get('/eventos/{id}', [EventoController::class, 'show'])
 ->whereNumber('id')
 ->name('eventos.show');
+
+
+
+
+
+
+
 
 Route::get('/ola', function () {
     return 'Olá, DWDM!';

@@ -16,4 +16,9 @@
         @empty
         <x-alerta> Não há eventos para mostrar.</x-alerta>
     @endforelse
+
+    <div>
+        <a href="{{ route('eventos.create') }}"> Criar novo </a>
+    </div>
+
 @endsection

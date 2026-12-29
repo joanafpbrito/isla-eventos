@@ -38,3 +38,5 @@ este comando apaga todos os registos existentes e cria novos. se houvesse dados 
 17. PL06 - Obvio que tiposeeder tem dr correr primeiro que o eventoseeder, porque o tipo de evento vai buscar o id e o nome ao tiposeeder, se o tipo seeder não rodasse primeiro o evento não tinha onde ir buscar a informação
 
 18. A primeira vê quantos registos existem na tabela de eventos. E a ultima mostra quantos registos têm um tipo correspondente na tabela tipos
+
+19. Sem o @ csrf nao é gerado o token. Esse token serve para o laravel validar se as informações que recebe no formulário são legitimas.
