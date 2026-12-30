@@ -23,18 +23,31 @@ class EventoRequest extends FormRequest
      */
     public function rules(): array
     {
+        $evento = $this->route('evento');
+
+        $minVagas = $evento
+        ? max(1, $evento->inscritos)
+        : 1;
+
         return [
             'titulo' => ['required', 'string', 'max:150'],
             'tipo_id' => ['required', 'exists:tipos,id'],
-            'data' => ['required', 'date',  Rule::when($this->isMethod('POST'), ['after_or_equal:today'])],
             'local' => ['required', 'string', 'max:100'],
-            'vagas' => ['required', 'integer', 'min:1', 'max:500'],
+            'data' => $this->isMethod('POST')
+                ? ['required', 'date', 'after_or_equal:today']
+                : ['required', 'date'],
+            'vagas' => ['required', 'integer', "min:$minVagas", 'max:500'],
             'descricao' => ['nullable', 'string', 'max:2000'],
         ];    
     }
 
     public function messages(): array
     {
+        $evento = $this->route('evento');
+        $minVagas = $evento
+        ? max(1, $evento->inscritos)
+        : 1;
+
         return [
             'required' => 'O campo :attribute é obrigatório.',
             'max' => 'O campo :attribute não pode ter mais de :max caracteres.',
@@ -42,7 +55,9 @@ class EventoRequest extends FormRequest
             'date' => 'O campo :attribute tem de conter uma data válida.',
             'data.after_or_equal' => 'A data não pode ser anterior a hoje.',
             'tipo_id.exists' => 'Escolhe um tipo da lista.',
-            'vagas.min' => 'Tem de existir pelo menos uma vaga.',
+            'vagas.min' => $evento
+            ? "O número de vagas não pode ser inferior a $minVagas, correspondente ao número de inscritos."
+            : 'Tem de existir pelo menos uma vaga.',
             'vagas.max' => 'O número máximo de vagas é 500.',
         ];
     }

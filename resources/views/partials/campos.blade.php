@@ -20,7 +20,7 @@
         @method('PUT')
     @endif
     <label for="titulo">Título:</label>
-    <input type="text" id="titulo" name="titulo" value="{{ old('titulo'), $evento->titulo }}">
+    <input type="text" id="titulo" name="titulo" value="{{ old('titulo', $evento->titulo)}}">
     @error('titulo') <p class="erro">{{ $message }}</p>@enderror
 
     <label for="tipo_id">Tipo</label>

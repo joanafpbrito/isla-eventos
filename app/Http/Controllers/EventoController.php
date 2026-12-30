@@ -94,8 +94,6 @@ class EventoController extends Controller
      */
     public function edit(Evento $evento)
     {
-        $evento = Evento::findOrFail($id);
-
         return view('eventos.edit', [
             'evento' => $evento,
             'tipos' => Tipo::orderBy('nome')->get(),

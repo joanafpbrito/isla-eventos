@@ -45,4 +45,4 @@ este comando apaga todos os registos existentes e cria novos. se houvesse dados 
 
 21. A data tem validação para que seja igual ou superior à do dia em que estamos. Logo não é possível nem em criar nem em editar usar datas anteriores. 
 
-22. Atraves de link é um GET, e get é apenas para consultas não para alterações. Atraves de link corremos o risco de eliminar registos que não era suposto, sem as proteções http adequadas. 
+22. Atraves de link é um GET, e get é apenas para consultas não para alterações. Atraves de link corremos o risco de eliminar registos que não era suposto, sem as proteções http adequadas. Por isso é que usamos um form.
