@@ -44,3 +44,5 @@ este comando apaga todos os registos existentes e cria novos. se houvesse dados 
 20. O método store não permite guardar os dados para o campo inscritos, apesar de no model ser possível preencher esse campo porque posteriormente queremos guardar os inscritos. Dessa forma o valor nunca será guardado na base de dados através do método store. E preenche automaticamente como 0. Os erros estão a sair em inglês (default do Laravel).
 
 21. A data tem validação para que seja igual ou superior à do dia em que estamos. Logo não é possível nem em criar nem em editar usar datas anteriores. 
+
+22. Atraves de link é um GET, e get é apenas para consultas não para alterações. Atraves de link corremos o risco de eliminar registos que não era suposto, sem as proteções http adequadas. 

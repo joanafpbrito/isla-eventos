@@ -116,8 +116,11 @@ class EventoController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Evento $evento)
     {
-        //
+        $evento->delete();
+
+        return redirect()->route('eventos.index')
+            ->with('sucesso', 'Evento apagado.');
     }
 }

@@ -9,6 +9,15 @@
         <p>Descrição: {{ $evento->descricao }}</p>
     @endif
     <p>  Inscritos: {{ $evento->inscritos }} de {{ $evento->vagas }}</p>
-    <p><a href="{{ route('eventos.edit', $evento->id) }}" role="button">Editar</a></p>
-    <p><a href="{{ route('eventos.index') }}" role="button">Voltar</a></p>
+
+    <div class="inline-button">
+        <a href="{{ route('eventos.edit', $evento->id) }}" role="button" class="botao">Editar</a>
+        <form method="POST" action="{{ route('eventos.destroy', $evento) }}"
+        onsubmit="return confirm('Apagar este evento?')">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="botao">Apagar</button>
+        </form>
+    </div>
+    <a href="{{ route('eventos.index') }}" role="button" class="botao">Voltar</a>
 @endsection
