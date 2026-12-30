@@ -9,5 +9,6 @@
         <p>Descrição: {{ $evento->descricao }}</p>
     @endif
     <p>  Inscritos: {{ $evento->inscritos }} de {{ $evento->vagas }}</p>
+    <p><a href="{{ route('eventos.edit', $evento->id) }}" role="button">Editar</a></p>
     <p><a href="{{ route('eventos.index') }}" role="button">Voltar</a></p>
 @endsection

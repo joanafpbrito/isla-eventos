@@ -26,7 +26,7 @@ class EventoRequest extends FormRequest
         return [
             'titulo' => ['required', 'string', 'max:150'],
             'tipo_id' => ['required', 'exists:tipos,id'],
-            'data' => ['required', 'date', 'after_or_equal:today'],
+            'data' => ['required', 'date',  Rule::when($this->isMethod('POST'), ['after_or_equal:today'])],
             'local' => ['required', 'string', 'max:100'],
             'vagas' => ['required', 'integer', 'min:1', 'max:500'],
             'descricao' => ['nullable', 'string', 'max:2000'],

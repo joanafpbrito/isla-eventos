@@ -92,17 +92,25 @@ class EventoController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Evento $evento)
     {
-        //
+        $evento = Evento::findOrFail($id);
+
+        return view('eventos.edit', [
+            'evento' => $evento,
+            'tipos' => Tipo::orderBy('nome')->get(),
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(EventoRequest $request, Evento $evento)
     {
-        //
+        $evento->update($request->validated());
+
+        return redirect()->route('eventos.show', $evento)
+            ->with('sucesso', 'Evento atualizado.');
     }
 
     /**
