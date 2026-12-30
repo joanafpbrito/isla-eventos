@@ -40,3 +40,6 @@ este comando apaga todos os registos existentes e cria novos. se houvesse dados 
 18. A primeira vê quantos registos existem na tabela de eventos. E a ultima mostra quantos registos têm um tipo correspondente na tabela tipos
 
 19. Sem o @ csrf nao é gerado o token. Esse token serve para o laravel validar se as informações que recebe no formulário são legitimas.
+
+20. O método store não permite guardar os dados para o campo inscritos, apesar de no model ser possível preencher esse campo porque posteriormente queremos guardar os inscritos. Dessa forma o valor nunca será guardado na base de dados através do método store. E preenche automaticamente como 0. Os erros estão a sair em inglês (default do Laravel).
+
